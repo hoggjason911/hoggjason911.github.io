@@ -9,76 +9,73 @@
 <meta property="og:title" content="My portfolio">
 <meta property="og:description" content="What I do as an accountant, and what I'm building on the side.">
 <meta property="og:url" content="https://hoggjason911.github.io/">
-<meta property="og:image" content="https://hoggjason911.github.io/share.png">
+<meta property="og:image" content="https://hoggjason911.github.io/link-picture.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Jason Hogg, accountant in Melbourne">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b3bb3'/%3E%3Cpath d='M7 17Q12 19 14 25Q18 13 26 7' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2317191c'/%3E%3Cpath d='M7 17Q12 19 14 25Q18 13 26 7' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-/* White and one bold blue. */
-:root{color-scheme:light;--blue:#0b3bb3;--ink:#141a2b;--soft:#4e566b;
-  --serif:"Source Serif 4",Georgia,serif;--sans:"Schibsted Grotesk","Segoe UI",Arial,sans-serif}
+/* Black, white and Inter, shared with the research page. */
+:root{color-scheme:light;--dark:#17191c;--ink:#212429;--soft:#5c626b;--line:#d9dbdf}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:var(--blue);text-wrap:balance}
-h1{font-size:clamp(46px,8.6vw,132px);line-height:.98;letter-spacing:-.03em}
-h2{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.015em}
-h3{font-size:clamp(23px,2vw,28px);line-height:1.18}
-p{margin:0;max-width:62ch}
-a{color:var(--blue);text-underline-offset:.22em;text-decoration-thickness:1.5px}
+body{margin:0;background:#fff;color:var(--ink);font:400 16.5px/1.6 Inter,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;margin:0;color:var(--dark);text-wrap:balance}
+h1{font-size:clamp(33px,4.2vw,56px);line-height:1.1;letter-spacing:-.028em}
+h2{font-size:clamp(26px,2.5vw,35px);line-height:1.16;letter-spacing:-.022em}
+h3{font-size:19px;line-height:1.35}
+p{margin:0;max-width:64ch}
+a{color:var(--dark);text-underline-offset:.22em;text-decoration-thickness:1.5px}
 a:hover{text-decoration-thickness:3px}
 a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-svg{display:block}
-section{padding:clamp(60px,8vw,124px) max(6vw,18px)}
-.wrap{max-width:1240px;margin:0 auto}
+section{padding:clamp(54px,7vw,104px) max(6vw,18px)}
+.wrap{max-width:1160px;margin:0 auto}
 
-nav{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;font-weight:500}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;font-weight:500;font-size:15px}
 nav a{text-decoration:none;padding:10px 0;min-height:44px}
-nav a:first-child{margin-right:auto;font:400 22px/1.3 var(--serif)}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:600;font-size:16.5px}
 
-#top{padding-top:18px;padding-bottom:clamp(40px,5vw,72px);background:var(--blue);color:#fff}
-#top h1,#top a{color:#fff}
-.lead h1{max-width:9.4em;margin:clamp(70px,11vw,170px) 0 clamp(34px,4.4vw,64px)}
-.lead p{font-size:clamp(18px,1.55vw,22px);line-height:1.5;max-width:31em;margin-left:auto;margin-right:8%}
+#top{padding-top:18px;padding-bottom:0}
+.lead{padding:clamp(52px,8vw,118px) 0 clamp(48px,6.4vw,92px);border-bottom:1.5px solid var(--dark)}
+.lead h1{max-width:13em}
+.lead p{font-size:18px;color:var(--soft);max-width:35em;margin-top:22px;text-wrap:pretty}
 
-#projects h2{max-width:13em}
-.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px clamp(36px,7vw,120px);margin-top:clamp(34px,4.4vw,64px);align-items:start}
-.two h3{margin:34px 0 8px}
-.two .go{margin-top:26px;font-weight:700}
+#projects h2{max-width:14em}
+.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px clamp(36px,7vw,110px);margin-top:clamp(26px,3vw,42px);align-items:start}
+.two h3{margin:30px 0 6px}
+.two .go{margin-top:26px;font-weight:600}
 /* Lines from the real BHP brief, each with where it came from. */
-.brief{border-top:6px solid var(--blue);padding-top:16px}
-.brief ul{list-style:none;margin:14px 0 0;padding:0}
-.brief li{padding:16px 0;border-top:1px solid #c9cfde;font:400 clamp(20px,1.7vw,23px)/1.36 var(--serif)}
-.brief li span{display:block;margin-top:8px;font:500 15px/1.4 var(--sans);color:var(--blue)}
-.brief b{color:var(--blue)}
-.cap{font-size:15px;line-height:1.5;color:var(--soft);padding-top:14px;border-top:1px solid #c9cfde;max-width:none}
+.brief{border-top:6px solid var(--dark);padding-top:16px}
+.brief b{font-weight:600;font-size:15px;color:var(--dark)}
+.brief ul{list-style:none;margin:12px 0 0;padding:0}
+.brief li{padding:15px 0;border-top:1px solid var(--line)}
+.brief li span{display:block;margin-top:5px;font-size:14.5px;color:var(--soft)}
+.cap{font-size:14.5px;line-height:1.5;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);max-width:none}
 
-#work{background:var(--blue);color:#fff}
-#work h2,#work h3{color:#fff}
+#work{background:var(--dark);color:#fff}
+#work h2{color:#fff}
 #work .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:36px clamp(30px,6vw,100px)}
-#work .firm{margin:18px 0 22px;font-weight:700}
-#work ul{list-style:none;margin:0;padding:0;font:400 clamp(20px,1.9vw,25px)/1.3 var(--serif)}
-#work li{padding:13px 0;border-top:1px solid rgba(255,255,255,.34)}
-#work li:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
+#work .firm{margin:14px 0 18px;font-weight:600}
+#work ul{list-style:none;margin:0;padding:0;font-size:18px;line-height:1.45}
+#work li{padding:13px 0;border-top:1px solid rgba(255,255,255,.28)}
+#work li:last-child{border-bottom:1px solid rgba(255,255,255,.28)}
 
-article{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,5fr) minmax(0,5.6fr);gap:6px clamp(24px,4vw,64px);padding:22px 0;border-top:1px solid #c9cfde}
-.also{max-width:none;border-top:1px solid #c9cfde;padding-top:22px}
+article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4.6fr) minmax(0,5.6fr);gap:4px clamp(24px,4vw,60px);padding:20px 0;border-top:1px solid var(--line)}
+.also{max-width:none;border-top:1px solid var(--line);padding-top:20px}
 .when,.where{color:var(--soft)}
-.part{margin-top:clamp(44px,5vw,72px);margin-bottom:16px}
-h2+.part{margin-top:32px}
-.part{font:700 17px/1.4 var(--sans);color:var(--blue)}
+.part{margin-top:clamp(40px,4.4vw,62px);margin-bottom:14px;font-weight:600;font-size:15px;line-height:1.4;color:var(--dark)}
+h2+.part{margin-top:30px}
 
 #hello{padding-top:0;padding-bottom:26px}
-#hello .grid{border-top:1.5px solid var(--blue);padding-top:clamp(34px,4vw,60px)}
-#hello .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px;align-items:end}
-#hello p{margin-top:12px}
-.links{display:flex;flex-wrap:wrap;gap:4px 34px;font:400 clamp(24px,2.4vw,34px)/1.5 var(--serif)}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;margin-top:clamp(44px,5vw,76px);padding-top:16px;font-size:15px}
+#hello .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 60px;align-items:end;border-top:1.5px solid var(--dark);padding-top:clamp(32px,3.6vw,54px)}
+#hello p{margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:4px 30px;font-weight:600;font-size:19px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;margin-top:clamp(40px,4.6vw,68px);padding-top:16px;font-size:14.5px;color:var(--soft)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:900px){
@@ -88,7 +85,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;ma
 @media (max-width:600px){
   body{font-size:16px}
   nav{gap:0 18px}nav a:first-child{width:100%}
-  .lead p{margin-inline:0}
 }
 </style>
 </head>
