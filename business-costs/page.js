@@ -34,14 +34,18 @@
     if (r.sales > 15000000) return `<h2>Your business is bigger than these figures cover</h2>` + p("The tax office only looks at businesses with sales up to $15 million a year.");
     if (!r.size) return `<h2>There are no tax office figures for this size</h2>` + p(`The tax office&rsquo;s ${t.name.toLowerCase()} figures start at ${dollars(t.from)} in yearly sales. Check that you entered a full year.`);
     const peers = `${t.like} your size`;
+    if (r.elsewhere) {
+      const what = { stock: "stock and materials", wages: "wages and contractors", rent: "rent", vehicle: "vehicle costs", other: "&ldquo;Everything else&rdquo;" }[r.elsewhere];
+      return `<h2>Your costs add up to more than usual</h2>`
+        + p(`${r.over.length ? "Together" : "No single cost here looks high, but together"} they&rsquo;re about <b>${about(r.all.gap)}</b> a year above the range for ${peers}.`,
+          `Look at ${what} first. The tax office has no range for ${r.elsewhere === "other" || r.elsewhere === "rent" ? "it" : "them"}, and it&rsquo;s your biggest cost that isn&rsquo;t compared here.`);
+    }
     if (r.worst) {
       const c = r.costs[r.worst], name = ADVICE[r.worst].name;
       return `<h2>${name === "Wages and contractors" ? "Wages are" : name === "Stock and materials" ? "Stock and materials are" : name + " is"} the cost to look at first</h2>`
         + p(`You spend about <b>${about(c.gap)}</b> a year more than the top of the range for ${peers}. That&rsquo;s about ${about(c.gap / 52)} a week.`,
           c.where === "over" ? "It&rsquo;s only a little outside the range, which is common." : "It&rsquo;s well outside the range, so it&rsquo;s worth finding out why.");
     }
-    if (r.all && r.all.where.endsWith("over")) return `<h2>Your costs add up to more than usual</h2>`
-      + p(`No single cost here looks high, but together they&rsquo;re about <b>${about(r.all.gap)}</b> a year above the range for ${peers}. Look at &ldquo;Everything else&rdquo; first.`);
     if (r.under.length || (r.all && r.all.where.endsWith("under"))) return `<h2>Nothing looks high</h2>`
       + p(`Some of your costs are lower than for most ${peers}. That can be good news, or it can mean a cost is missing.`);
     if (!Object.keys(r.costs).length && !r.all) return `<h2>Add your other costs</h2>` + p("There&rsquo;s nothing here that the tax office publishes a range for.");
@@ -65,7 +69,7 @@
   }
 
   function tips(k, t, r, where) {
-    const a = ADVICE[k], c = k === "all" ? r.all : r.costs[k], high = c.where.endsWith("over");
+    const a = ADVICE[k === "all" && r.elsewhere !== "other" ? r.elsewhere : k], c = k === "all" ? r.all : r.costs[k], high = c.where.endsWith("over");
     const list = [...((high ? a.high : a.low)[t.kind] || []), ...((high ? a.high : a.low).all || [])];
     const extra = (PLACE_NOTES[k] || {})[(where.isCity ? "city" : "region") + (high ? "High" : "Low")];
     if (extra) list.unshift(extra);
@@ -73,7 +77,7 @@
       const need = salesNeeded(t, "rent", c.exact / 100 * r.sales);
       if (need) list.push(`The same rent would fit the range at about ${about(need)} a year in sales.`);
     }
-    return `<div><h3>${k === "all" ? `Everything else: look here for the extra ${about(c.gap)}` : `${a.name}: ${about(c.gap)} ${high ? "above" : "below"} the range`}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>${high ? `<p class="ask"><b>Ask your accountant</b>${a.ask}</p>` : ""}</div>`;
+    return `<div><h3>${k === "all" ? `${r.elsewhere === "other" ? "Everything else" : a.name}: look here for the extra ${about(r.unexplained)}` : `${a.name}: ${about(c.gap)} ${high ? "above" : "below"} the range`}</h3><ul>${list.map(x => `<li>${x}</li>`).join("")}</ul>${high ? `<p class="ask"><b>Ask your accountant</b>${a.ask}</p>` : ""}</div>`;
   }
 
   function summary(r, t, n, where) {
@@ -84,7 +88,7 @@
     }
     if (n.other > 0) lines.push(`Everything else: ${dollars(n.other)}`);
     lines.push(`Total costs: ${dollars(r.total)}` + (r.all ? `, ${r.all.exact.toFixed(1)}% of sales (range ${r.all.lo}% to ${r.all.hi}%)` : ""), `Left before tax and owner's pay: ${dollars(r.left)}`);
-    const asks = [...(r.over || []), ...(r.elsewhere ? ["all"] : [])];
+    const asks = [...(r.over || []), ...(r.elsewhere ? [r.elsewhere === "other" ? "all" : r.elsewhere] : [])];
     if (asks.length) lines.push("", "Questions:", ...asks.map(k => "- " + ADVICE[k].ask));
     return lines.join("\n");
   }
@@ -113,8 +117,7 @@
   function compareAll() {
     const t = type(), n = figures(), where = place(), r = check(t, n);
     r.over = r.over || []; r.under = r.under || [];
-    r.elsewhere = !r.over.length && r.all && r.all.where.endsWith("over");
-    const flagged = [...r.over, ...(r.elsewhere ? ["all"] : []), ...r.under];
+    const flagged = [...(r.elsewhere ? ["all"] : []), ...r.over, ...r.under];
     text = summary(r, t, n, where);
     const [who, what, link] = where.help;
     const local = `<div class="local"><h3>Help in ${where.state}</h3><p><a href="${link}">${who}</a>. ${what}</p></div>`;

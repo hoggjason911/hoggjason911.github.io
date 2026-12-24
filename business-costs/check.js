@@ -43,6 +43,12 @@ function check(type, n) {
   if (over.length) out.worst = over[0][0];
   out.over = over.map(o => o[0]);
   out.under = Object.keys(out.costs).filter(k => out.costs[k].where.endsWith("under"));
+  // When the total is over by more than the compared costs explain, point at the biggest cost with no range of its own.
+  if (out.all && out.all.where.endsWith("over")) {
+    out.unexplained = out.all.gap - over.reduce((t, [, c]) => t + c.gap, 0);
+    if (out.unexplained > (over.length ? over[0][1].gap : 0))
+      out.elsewhere = [...COSTS, "other"].filter(k => n[k] > 0 && !out.costs[k]).sort((a, b) => n[b] - n[a])[0];
+  }
   return out;
 }
 if (typeof module !== "undefined") module.exports = { sizeFor, compare, salesNeeded, check, COSTS };
