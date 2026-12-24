@@ -66,11 +66,11 @@ button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--d,#cfc6dd)}
 
 #play{padding-top:clamp(14px,1.8vw,24px)}
 #clock{display:flex;gap:14px;align-items:center;font-weight:700;font-size:25px;font-variant-numeric:tabular-nums}
-#clock div{flex:1;height:32px;display:flex;align-items:center;border-radius:16px;background:rgba(0,0,0,.2);padding:0 7px}
+#clock div{flex:1;height:36px;display:flex;align-items:center;border-radius:18px;background:rgba(0,0,0,.2);padding:0 6px}
 /* A bone that gets shorter as the time goes. */
-#clock i{position:relative;display:block;height:10px;margin:0 7px;background:#fff;color:#fff;width:calc((100% - 14px)*var(--left,1))}
-#clock i::before,#clock i::after{content:"";position:absolute;top:-6px;width:16px;height:22px;background:radial-gradient(circle at 50% 6px,currentColor 5.6px,transparent 6.4px),radial-gradient(circle at 50% 16px,currentColor 5.6px,transparent 6.4px)}
-#clock i::before{left:-9px}#clock i::after{right:-9px}
+#clock i{position:relative;display:block;height:14px;margin:0 9px;background:#fff;color:#fff;width:calc((100% - 18px)*var(--left,1))}
+#clock i::before,#clock i::after{content:"";position:absolute;top:-6px;width:18px;height:26px;background:radial-gradient(circle at 50% 7.5px,currentColor 7px,transparent 7.8px),radial-gradient(circle at 50% 18.5px,currentColor 7px,transparent 7.8px)}
+#clock i::before{left:-11px}#clock i::after{right:-11px}
 #clock i.low{background:#ffc48a;color:#ffc48a}
 #clock span{min-width:2.1em;text-align:right}
 #card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 26px;align-items:end;margin:clamp(14px,1.6vw,22px) 0 clamp(18px,2vw,26px)}
