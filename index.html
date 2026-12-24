@@ -48,7 +48,8 @@ nav a:first-child{margin-right:auto;font-weight:600;font-size:16.5px}
 #projects h2{max-width:14em}
 .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px clamp(36px,7vw,110px);margin-top:clamp(26px,3vw,42px);align-items:start}
 .two h3{margin:30px 0 6px}
-.two .go{margin-top:26px;font-weight:600}
+.two p+p{margin-top:12px}
+.two p.go{margin-top:26px;font-weight:600}
 /* Lines from the real BHP brief, each with where it came from. */
 .brief{border-top:6px solid var(--dark);padding-top:16px}
 .brief b{font-weight:600;font-size:15px;color:var(--dark)}
@@ -99,15 +100,16 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;ma
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>Company research with a source for every fact</h2>
+  <h2>How did your company&rsquo;s year go?</h2>
   <div class="two">
     <div>
-      <p>You give it a share market code, like BHP. It searches the web, reads what it finds and writes a short brief. Each fact has to come with the words it was taken from, and if a number isn&rsquo;t in those words, the brief goes back to be fixed. It never says buy, sell or hold.</p>
+      <p>This page is for people who own shares, or are just curious. Pick a company and you see what it sold, what it made and what it paid shareholders, in plain words. The figures come from the company&rsquo;s own results.</p>
+      <p>Under that is the latest news, from a tool I run on my laptop. It searches the web, reads what it finds and writes a short brief. Each fact has to come with the words it was taken from, and if a number isn&rsquo;t in those words, the brief goes back to be fixed. It never says buy, sell or hold.</p>
       <h3>What&rsquo;s gone wrong so far</h3>
       <p>I&rsquo;ve run it on 15 companies. Before a brief goes on the page, I have Claude compare each fact with the company&rsquo;s own documents or a second report. Three of the 121 facts were left out: one was wrong, one was out of date and one couldn&rsquo;t be confirmed. The wrong one got through the first check because its words matched the article, and the article had it wrong.</p>
       <h3>How it was made</h3>
       <p>I&rsquo;m making it to learn how AI can be used in business. Claude wrote the code for the first version and I ran it on my laptop. I&rsquo;m learning to build the next parts myself. It&rsquo;s a personal project, separate from my job, and the code isn&rsquo;t public yet.</p>
-      <p class="go"><a href="https://hoggjason911.github.io/research/">Look up one of the 15 companies</a></p>
+      <p class="go"><a href="https://hoggjason911.github.io/research/">Pick one of the 15 companies</a></p>
     </div>
     <div class="brief">
       <b>From three of the briefs</b>
