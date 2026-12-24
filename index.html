@@ -41,22 +41,22 @@ nav a:hover{text-decoration:underline}
 nav a:first-child{margin-right:auto;font-weight:600;font-size:16.5px}
 
 #top{padding-top:18px;padding-bottom:0}
-.lead{padding:clamp(52px,8vw,118px) 0 clamp(48px,6.4vw,92px);border-bottom:1.5px solid var(--dark)}
+.lead{padding:clamp(48px,6.4vw,92px) 0 clamp(16px,2.4vw,36px)}
 .lead h1{max-width:13em}
 .lead p{font-size:18px;color:var(--soft);max-width:35em;margin-top:22px;text-wrap:pretty}
 
-#projects h2{max-width:14em}
-.two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px clamp(36px,7vw,110px);margin-top:clamp(26px,3vw,42px);align-items:start}
-.two h3{margin:30px 0 6px}
-.two p+p{margin-top:12px}
-.two p.go{margin-top:26px;font-weight:600}
-/* Lines from the real BHP brief, each with where it came from. */
-.brief{border-top:6px solid var(--dark);padding-top:16px}
-.brief b{font-weight:600;font-size:15px;color:var(--dark)}
-.brief ul{list-style:none;margin:12px 0 0;padding:0}
-.brief li{padding:15px 0;border-top:1px solid var(--line)}
-.brief li span{display:block;margin-top:5px;font-size:14.5px;color:var(--soft)}
-.cap{font-size:14.5px;line-height:1.5;color:var(--soft);padding-top:14px;border-top:1px solid var(--line);max-width:none}
+#projects{padding-top:clamp(40px,5vw,70px)}
+/* Each project is one row that opens the working page. */
+.project{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,5.4fr) minmax(0,2.8fr);gap:12px clamp(24px,4vw,60px);padding:30px 0 32px;border-top:1.5px solid var(--dark);align-items:start}
+h2+.project{margin-top:clamp(22px,2.6vw,36px)}
+.project h3{font-size:clamp(22px,2vw,27px);line-height:1.2;letter-spacing:-.018em;max-width:11em}
+.project h3 a{text-decoration:none}
+.project h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.open{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 20px;background:var(--dark);color:#fff;font-weight:600;text-decoration:none;text-align:center}
+.open:hover{background:#3a3e45}
+.open:focus-visible{outline-color:var(--dark)}
+.note{border-top:1px solid var(--line);padding-top:18px;font-size:14.5px;line-height:1.55;color:var(--soft);max-width:none}
+.note span{display:block;max-width:76ch}
 
 #work{background:var(--dark);color:#fff}
 #work h2{color:#fff}
@@ -80,11 +80,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;ma
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (max-width:900px){
-  .two,#work .grid,#hello .grid{grid-template-columns:minmax(0,1fr)}
+  .project,#work .grid,#hello .grid{grid-template-columns:minmax(0,1fr)}
   article{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:601px) and (max-width:900px){
+  .open{justify-self:start;min-width:230px;margin-top:8px}
 }
 @media (max-width:600px){
   body{font-size:16px}
+  .project{padding:24px 0 28px}.open{margin-top:6px}
   nav{gap:0 18px}nav a:first-child{width:100%}
 }
 </style>
@@ -92,35 +96,31 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 30px;ma
 <body>
 
 <section id="top"><div class="wrap">
-  <nav aria-label="Sections"><a href="#top">Jason Hogg</a><a href="#projects">Project</a><a href="#work">Work</a><a href="#before">Background</a><a href="#hello">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#top">Jason Hogg</a><a href="#projects">Projects</a><a href="#work">Work</a><a href="#before">Background</a><a href="#hello">Contact</a></nav>
   <div class="lead">
     <h1>I&rsquo;m Jason, an accountant in Melbourne.</h1>
-    <p>I do tax returns, BAS and payroll at a small practice. In my own time, I&rsquo;m making a tool that looks up companies and shows where each fact came from.</p>
+    <p>I do tax returns, BAS and payroll at a small practice. In my own time I make web pages like the ones below. You can open each one and use it.</p>
   </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>How did your company&rsquo;s year go?</h2>
-  <div class="two">
-    <div>
-      <p>This page is for people who own shares, or are just curious. Pick a company and you see what it sold, what it made and what it paid shareholders, in plain words. The figures come from the company&rsquo;s own results.</p>
-      <p>Under that is the latest news, from a tool I run on my laptop. It searches the web, reads what it finds and writes a short brief. Each fact has to come with the words it was taken from, and if a number isn&rsquo;t in those words, the brief goes back to be fixed. It never says buy, sell or hold.</p>
-      <h3>What&rsquo;s gone wrong so far</h3>
-      <p>I&rsquo;ve run it on 15 companies. Before a brief goes on the page, I have Claude compare each fact with the company&rsquo;s own documents or a second report. Three of the 121 facts were left out: one was wrong, one was out of date and one couldn&rsquo;t be confirmed. The wrong one got through the first check because its words matched the article, and the article had it wrong.</p>
-      <h3>How it was made</h3>
-      <p>I&rsquo;m making it to learn how AI can be used in business. Claude wrote the code for the first version and I ran it on my laptop. I&rsquo;m learning to build the next parts myself. It&rsquo;s a personal project, separate from my job, and the code isn&rsquo;t public yet.</p>
-      <p class="go"><a href="https://hoggjason911.github.io/research/">Pick one of the 15 companies</a></p>
-    </div>
-    <div class="brief">
-      <b>From three of the briefs</b>
-      <ul>
-        <li>BHP reported underlying attributable profit of US$13.2 billion for the year to 30 June, up 30%.<span>Mining Weekly, 18 August 2026</span></li>
-        <li>Qantas reported full-year underlying profit before tax of $2,064 million, down 13.8%, and statutory profit after tax of $1,289 million, down 19.7%.<span>Qantas&rsquo;s results, in Australian dollars</span></li>
-        <li>Apple returned $28 billion to shareholders in the September quarter.<span>Apple&rsquo;s results, in US dollars</span></li>
-      </ul>
-      <p class="cap">As they stood on 24 December 2026. General information only, not financial advice.</p>
-    </div>
+  <h2>Projects</h2>
+  <div class="project">
+    <h3><a href="https://hoggjason911.github.io/research/">How did your company&rsquo;s year go?</a></h3>
+    <p>For people who own shares, or are just curious. Pick one of 15 companies to see what it sold, what it made and what it paid shareholders, in plain words. The page also lists the news, with a source for every fact, and what my research tool has got wrong so far.</p>
+    <a class="open" href="https://hoggjason911.github.io/research/">Pick a company</a>
   </div>
+  <div class="project">
+    <h3><a href="https://hoggjason911.github.io/business-costs/">Are your business costs normal?</a></h3>
+    <p>For small business owners. Put in a year of sales and costs, and compare them with the tax office&rsquo;s ranges for 100 kinds of Australian business. You see what any gap is worth and what to check first. Nothing you type is saved or sent.</p>
+    <a class="open" href="https://hoggjason911.github.io/business-costs/">Check your costs</a>
+  </div>
+  <div class="project">
+    <h3><a href="https://hoggjason911.github.io/guess-the-company/">Guess the company</a></h3>
+    <p>A daily guessing game with my dog, Tilly. She gives you a clue, and you pick the famous brand from four names.</p>
+    <a class="open" href="https://hoggjason911.github.io/guess-the-company/">Play the game</a>
+  </div>
+  <p class="note"><span>I made these with Claude to learn how AI can be used in business. Claude wrote the code, and I&rsquo;m learning to build the next parts myself. They&rsquo;re personal projects, separate from my job. The first two are general information only, not tax or financial advice.</span></p>
 </div></section>
 
 <section id="work"><div class="wrap grid">
