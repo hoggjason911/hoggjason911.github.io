@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Are your business costs normal?</title>
+<meta name="description" content="Type in a year's sales and costs, and see how they compare with similar Australian small businesses.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2317191c' d='M0 0h32v32H0z'/%3E%3Cpath d='m8 17 6 6 11-13' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top" id="top">
+<h1>Are your business costs normal?</h1>
+<p>Fill in a year of sales and costs, then compare them with similar Australian businesses. You&rsquo;ll see what any gap is worth and what to check first.</p>
+</header>
+<main>
+<div class="wrap" id="step1">
+<form id="form" autocomplete="off" novalidate>
+<p class="try">Just looking? <button type="button" id="example">Fill in an example café</button></p>
+<fieldset><legend>Your business</legend>
+<div class="grid">
+<div class="field"><label for="type">Type of business</label><div class="combo"><input id="type" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="type-list" aria-describedby="type-note e-type" placeholder="Search, like café or plumber" autocomplete="off" spellcheck="false"><ul id="type-list" role="listbox" aria-label="Types of business" hidden></ul></div><p class="error" id="e-type"></p><p class="hint" id="type-note"></p></div>
+<div class="field"><label for="place">Location</label><select id="place"></select><p class="error" id="e-place"></p></div>
+<div class="field"><label for="sales">Sales for a full year</label><div class="money"><input id="sales" inputmode="decimal" aria-describedby="h-sales e-sales"></div><p class="error" id="e-sales"></p><p class="hint" id="h-sales">If you&rsquo;re registered for GST, leave GST out of every box.</p></div>
+</div></fieldset>
+<fieldset><legend>What you spent that year</legend>
+<div class="grid">
+<div class="field"><label for="stock">Stock and materials</label><div class="money"><input id="stock" inputmode="decimal" aria-describedby="h-stock e-stock"></div><p class="error" id="e-stock"></p><p class="hint" id="h-stock">What you bought to sell or to use on jobs.</p></div>
+<div class="field"><label for="wages">Wages and contractors</label><div class="money"><input id="wages" inputmode="decimal" aria-describedby="h-wages e-wages"></div><p class="error" id="e-wages"></p><p class="hint" id="h-wages">Leave out super, and any pay to you, your partner or family.</p></div>
+<div class="field"><label for="rent">Rent</label><div class="money"><input id="rent" inputmode="decimal" aria-describedby="h-rent e-rent"></div><p class="error" id="e-rent"></p><p class="hint" id="h-rent">Leave it blank if you don&rsquo;t pay any.</p></div>
+<div class="field"><label for="vehicle">Vehicle</label><div class="money"><input id="vehicle" inputmode="decimal" aria-describedby="h-vehicle e-vehicle"></div><p class="error" id="e-vehicle"></p><p class="hint" id="h-vehicle">Fuel, rego, insurance and servicing, for business use only.</p></div>
+<div class="field wide"><label for="other">Everything else</label><div class="money"><input id="other" inputmode="decimal" aria-describedby="h-other e-other"></div><p class="error" id="e-other"></p><p class="hint" id="h-other">Power, phone, insurance, software, staff super, interest, depreciation. Leave out income tax, loan repayments, and your own or family pay and super.</p></div>
+</div></fieldset>
+<p class="total"><span>Total costs</span><b id="total"></b></p>
+<div class="act"><button class="go" type="submit">Compare my business</button></div>
+<p class="hint">Your profit and loss report has all of these. Nothing you type is saved or sent. It stays on this device.</p>
+</form>
+</div>
+<section class="wrap" id="step2" hidden aria-label="Your comparison"></section>
+<section class="band"><div class="wrap">
+<h2>Being outside the range isn&rsquo;t proof of a mistake</h2>
+<p>The tax office draws its range around the 3 in 10 businesses closest to the average. So on any one cost, about 7 in 10 sit outside it. A small gap usually means little. A big one is worth understanding.</p>
+<div class="three">
+<div><h3>It can be fine</h3><p>City rent, a new fit-out, a quiet year or a different mix of work can all move your numbers.</p></div>
+<div><h3>It can be worth money</h3><p>Waste, prices that haven&rsquo;t gone up, or a bill nobody has questioned for years.</p></div>
+<div><h3>The tax office looks too</h3><p>It uses these figures, along with other information, to choose which businesses to look at. If yours are a long way out, keep records that show why.</p></div>
+</div></div></section>
+</main>
+<footer class="wrap end">
+<h2>Where the figures come from</h2>
+<p>The ranges are the Australian Taxation Office&rsquo;s <a id="ato" href="https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/coffee-shops">small business benchmarks</a>, taken from 2023&ndash;24 tax returns. They&rsquo;re the latest it has published, but prices have moved since. They leave out payments to owners and their families, so this page does too.</p>
+<p>The tax office publishes one set of ranges for the whole country. Your location doesn&rsquo;t change them. It only adds notes about city or regional costs, which are mine, and a link to local help.</p>
+<p>&ldquo;Little&rdquo; and &ldquo;well&rdquo; outside are my own split: well outside means past the edge by more than half the width of the range. The dollar gaps are my sums as well. The tax office explains <a href="https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/small-business-benchmarks-methodology-and-ratio-calculations/benchmarking-methodology">how it works out the ranges</a>, and has its own check in the ATO app.</p>
+<p>Benchmarks &copy; Australian Taxation Office for the Commonwealth of Australia, used under <a href="https://creativecommons.org/licenses/by/2.5/au/">CC BY 2.5 AU</a>. The tax office hasn&rsquo;t checked or endorsed this page.</p>
+<p>I&rsquo;m Jason Hogg, an accountant in Melbourne. I made this with Claude. It&rsquo;s general information, not tax or financial advice, so talk to your own accountant before you act on it.</p>
+</footer>
+<script src="benchmarks.js"></script>
+<script src="places.js"></script>
+<script src="picker.js"></script>
+<script src="check.js"></script>
+<script src="advice.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
