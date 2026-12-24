@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company research agent</title>
+<meta name="description" content="Look up a company and read what an AI agent found, with a source for every line. Then try to get a false one past the checker.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="An AI researcher that has to prove what it says">
+<meta property="og:description" content="Look up a company, see the source for every line, then try to get a false one past the checker.">
+<meta property="og:url" content="https://hoggjason911.github.io/research/">
+<meta property="og:image" content="https://hoggjason911.github.io/research/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f3d4a'/%3E%3Cpath d='M7 17Q12 19 14 25Q18 13 26 7' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=Schibsted+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+/* Same family as the portfolio: petrol, blush, white paper, and red pencil for checking marks. */
+:root{color-scheme:light;--petrol:#0f3d4a;--blush:#f4dbd1;--ink:#17262b;--soft:#4c5f66;--pencil:#c8371f;--line:#c5cfd1;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"Schibsted Grotesk","Segoe UI",Arial,sans-serif;--hand:"Reenie Beanie","Segoe Print",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;color:var(--petrol);text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,66px);line-height:1.04;letter-spacing:-.02em}
+h2{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-.015em}
+h3{font-size:clamp(23px,2vw,28px);line-height:1.18}
+p{margin:0;max-width:62ch}
+a{color:var(--petrol);text-underline-offset:.22em;text-decoration-thickness:1.5px}
+a:hover{color:var(--pencil)}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+svg{display:block}
+section{padding:clamp(56px,7vw,108px) max(6vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hand{font-family:var(--hand);color:var(--pencil);line-height:.95}
+.small{font-size:15px;line-height:1.5;color:var(--soft)}
+
+/* First screen: the look-up, with the brief sliding out from under it. */
+#top{background:linear-gradient(var(--petrol) calc(100% - 90px),#fff 0);padding-top:clamp(30px,4.4vw,66px);padding-bottom:0}
+#top h1{color:#fff;font-size:clamp(38px,5.4vw,76px);max-width:15em}
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px clamp(34px,5vw,84px);align-items:end;color:#fff;margin:clamp(22px,2.6vw,36px) 0 clamp(30px,3.6vw,50px)}
+.ask p{font-size:18px}
+#find label{color:#fff;margin:0 0 6px;font-size:16px}
+.bar{display:flex;background:#fff}
+#q{flex:1;border:0;font:400 clamp(21px,2vw,27px)/1.3 var(--serif);padding:12px 18px;min-height:62px}
+#q:focus-visible{outline-offset:0}
+.bar button{border:0;background:var(--blush);font-size:17px;padding:0 24px;white-space:nowrap}
+.bar button:hover{background:#ecc6b8}
+.ready{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:16px}
+.ready button,#ideas button{min-height:44px;font-size:16px}
+.ready button{background:none;color:#fff;border-color:rgba(255,255,255,.6)}
+.ready button:hover{background:rgba(255,255,255,.14)}
+.ready button[aria-pressed=true]{background:#fff;color:var(--petrol)}
+#top .paper{background:#fff;color:var(--ink);box-shadow:0 -1px 0 rgba(15,61,74,.12),0 14px 40px -18px rgba(15,61,74,.35);padding:clamp(24px,3.6vw,56px) clamp(18px,3.6vw,56px) clamp(26px,3.4vw,50px)}
+.paper .meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(20px,2.6vw,34px)}
+.paper .meta h2 small{display:block;font:500 16px/1.5 var(--sans);letter-spacing:0;color:var(--soft)}
+.paper .meta p+p{margin-top:8px}
+.fact{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,7.6fr) minmax(0,3.2fr);gap:4px clamp(20px,3vw,46px);padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.fact h3{font:500 16px/1.4 var(--sans);color:var(--petrol)}
+.fact .text{font:400 clamp(20px,1.75vw,24px)/1.36 var(--serif)}
+.fact u{text-decoration:underline 2px var(--pencil);text-underline-offset:.2em}
+.fact .src{font-size:15px;line-height:1.55;color:var(--soft);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.acts a,.acts button{display:inline-flex;align-items:center;font:500 17px/1.2 var(--sans);min-height:50px;padding:10px 20px;text-decoration:none}
+.acts a{background:var(--petrol);color:#fff}.acts a:hover{background:var(--ink)}
+#ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* The checker, already at work. */
+#try{padding-bottom:clamp(56px,7vw,108px)}
+#try .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px clamp(34px,5vw,84px);align-items:center;background:var(--blush);padding:clamp(24px,4vw,60px)}
+#try .intro p{margin-top:18px}
+.sheet{background:#fff;color:var(--ink);padding:clamp(22px,2.8vw,40px) clamp(18px,2.8vw,40px) clamp(24px,2.8vw,38px);clip-path:polygon(.3% .5%,46% 0,99.6% .7%,100% 99.4%,58% 100%,0 99.3%)}
+.sheet .who{font-size:15px;color:var(--soft);margin-bottom:4px}
+.sheet q{display:block;font-size:17px;line-height:1.45;quotes:"\201c" "\201d"}
+#line{font:400 clamp(25px,2.5vw,34px)/1.22 var(--serif);color:var(--petrol);min-height:2.44em;overflow-wrap:anywhere}
+#line s{text-decoration-color:var(--pencil);text-decoration-thickness:4px}
+.sheet .draft{border-top:1.5px solid var(--petrol);margin-top:20px;padding-top:18px}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;min-height:104px;margin-top:10px}
+#stamp{font-size:44px;transform:rotate(-4deg);padding-top:6px;white-space:nowrap}
+.ok #stamp{color:var(--petrol)}
+#why{font-size:16px;line-height:1.45;padding-top:4px}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+button{font:500 15px/1.25 var(--sans);text-align:left;color:var(--petrol);background:#fff;border:1.5px solid var(--petrol);padding:9px 13px;min-height:48px;cursor:pointer;border-radius:0}
+button:hover{background:var(--blush)}
+button[aria-pressed=true]{background:var(--petrol);color:#fff}
+label{display:block;font-size:15px;color:var(--soft);margin-top:16px}
+input{display:block;width:100%;font:16px/1.4 var(--sans);color:var(--ink);background:#fff;border:0;border-bottom:1.5px solid var(--petrol);padding:9px 0;min-height:44px;border-radius:0}
+
+.open{background:var(--blush);margin-top:12px;padding:clamp(20px,2.4vw,34px);display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,10.8fr);gap:12px clamp(20px,3vw,46px)}
+.open ul{margin:0;padding:0;list-style:none}
+.open li{padding:8px 0;border-top:1px solid #d9b5a7}
+.open li:first-child{border:0;padding-top:0}
+
+/* How it works */
+#how{padding-top:0}
+ol{list-style:none;margin:clamp(28px,4vw,50px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px)}
+ol li{border-top:3px solid var(--petrol);padding-top:16px}
+ol p{margin-top:8px}
+.back{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.6vw,40px);margin-top:14px}
+.back div{grid-column:3/5}
+.back svg{width:76%;height:46px;margin-left:12%;overflow:visible}
+.back .hand{font-size:31px;text-align:center}
+#how>.wrap>.small{margin-top:26px;max-width:74ch}
+
+/* What went wrong */
+#wrong{background:var(--petrol);color:#fff}
+#wrong h2,#wrong h3{color:#fff}
+#wrong .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,50px)}
+#wrong .three div{border-top:1.5px solid rgba(255,255,255,.5);padding-top:18px;display:flex;flex-direction:column;gap:10px}
+#wrong .now{color:var(--blush)}
+#wrong .last{margin-top:34px}
+
+#who{background:var(--blush);padding-bottom:26px}
+#who .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(30px,5vw,80px)}
+#who .grid p+p{margin-top:12px}
+footer{margin-top:clamp(36px,4vw,60px);padding-top:16px;border-top:1.5px solid var(--petrol);font-size:15px;line-height:1.55}
+footer p{max-width:none}footer p+p{margin-top:6px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .ask,#try .wrap,.paper .meta,.open,.fact,#wrong .three,#who .grid{grid-template-columns:minmax(0,1fr)}
+  ol{grid-template-columns:minmax(0,1fr);gap:26px}
+  .back{display:block}.back svg{display:none}.back .hand{text-align:left;margin-top:18px}
+}
+@media (max-width:480px){
+  body{font-size:16px}
+  .verdict{grid-template-columns:minmax(0,1fr);min-height:150px}
+  .picks{grid-template-columns:minmax(0,1fr)}
+  #q{padding-inline:14px}.bar button{padding:0 16px}
+  .ready button{padding:9px 14px}
+}
+</style>
+</head>
+<body>
+
+<section id="top"><div class="wrap">
+  <h1>An AI researcher that has to prove what it says.</h1>
+  <div class="ask">
+    <p>It searches the web, reads what it finds and writes a short brief on a company. Then ordinary code checks every line against its source.</p>
+    <form id="find" autocomplete="off">
+      <label for="q">Look up a company</label>
+      <div class="bar"><input id="q" type="text" maxlength="40" list="names" placeholder="Name or code"><button>Look it up</button></div>
+      <datalist id="names"></datalist>
+      <div class="ready"><span>Ready to read:</span><span id="ready" style="display:contents"></span></div>
+    </form>
+  </div>
+  <div class="paper" id="paper" aria-live="polite" tabindex="-1"></div>
+</div></section>
+
+<section id="try"><div class="wrap">
+  <div class="intro">
+    <h2>Try to get a false line past it</h2>
+    <p>This is the part that keeps the AI honest. When it hands in a line, the code looks for every number in the source.</p>
+    <p>If something isn&rsquo;t there, the line goes back with the reason, and the AI has to fix it.</p>
+  </div>
+  <div class="sheet" id="sheet">
+    <p class="who">The source, from a made-up company</p>
+    <q id="quote">Net profit after tax was $6.1 million, down from $7.4 million the previous year.</q>
+    <div class="draft">
+      <p class="who">The AI&rsquo;s line</p>
+      <div aria-live="polite">
+        <p id="line">Net profit fell <s>18%</s> to $6.1 million.</p>
+        <div class="verdict"><p class="hand" id="stamp">Sent back</p><p id="why">18 isn&rsquo;t in the source. It&rsquo;s about right, but the AI worked it out itself, and nobody published it.</p></div>
+      </div>
+    </div>
+    <div class="picks" id="picks">
+      <button type="button" aria-pressed="true">Work out a percentage</button>
+      <button type="button" aria-pressed="false">Stick to the source</button>
+      <button type="button" aria-pressed="false">Slip in some advice</button>
+      <button type="button" aria-pressed="false">Say profit went up</button>
+    </div>
+    <label for="own">Or write your own line</label>
+    <input id="own" type="text" maxlength="140" autocomplete="off" placeholder="Net profit was $9 million.">
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <ol>
+    <li><h3>You name a company</h3><p>You type its share market code, like BHP. I do this part ahead of time, because each run uses up my Claude allowance.</p></li>
+    <li><h3>The AI does the reading</h3><p>It picks its own next step: search, open a page, read a report, or look again.</p></li>
+    <li><h3>It writes a draft</h3><p>Every fact comes with the exact words from the source that prove it.</p></li>
+    <li><h3>Code checks the draft</h3><p>Are those words really on the page? Is every number in them? Does anything sound like advice?</p></li>
+  </ol>
+  <div class="back"><div>
+    <svg viewBox="0 0 400 46" preserveAspectRatio="none" fill="none" stroke="#c8371f" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M392 4C380 44 60 52 12 8M12 8L10 25M12 8L30 13"/></svg>
+    <p class="hand">If a check fails, back it goes</p>
+  </div></div>
+</div></section>
+
+<section id="wrong"><div class="wrap">
+  <h2>What its first run got wrong</h2>
+  <p style="margin-top:18px">The first real run was on BHP. It took 14 steps, and the checks sent one draft back. All eight facts held up when they were compared with other sources afterwards, with Claude&rsquo;s help. Seven match BHP&rsquo;s own releases. But being right isn&rsquo;t the same as proving it, and the run showed three gaps.</p>
+  <div class="three">
+    <div><h3>It only read the news</h3><p>BHP publishes nearly all of this itself, but the AI didn&rsquo;t use any of BHP&rsquo;s own pages.</p><p class="now">Now it&rsquo;s told to look at the company&rsquo;s pages first.</p></div>
+    <div><h3>It guessed a currency</h3><p>It wrote &ldquo;US$&rdquo; where one article only said &ldquo;$&rdquo;. The guess was right, but it was still a guess.</p><p class="now">Now the code sends that back.</p></div>
+    <div><h3>It can miss the meaning</h3><p>The checks compare words and numbers. A line that says profit rose, when it fell, can still get through.</p><p class="now">Not fixed yet. Next is a second AI that reads each quote for meaning.</p></div>
+  </div>
+  <p class="last">That was one run on one company, and the two fixes haven&rsquo;t had a real run yet.</p>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <div class="grid">
+    <h2>Who made this</h2>
+    <div>
+      <p>I&rsquo;m Jason Hogg, an accountant in Melbourne, and I&rsquo;m new to coding. This is a personal project.</p>
+      <p>I built it with Claude, which wrote the code for this first version. I chose the project and ran it on my laptop, and I&rsquo;m learning to build the next parts myself. The code isn&rsquo;t public yet.</p>
+      <p><a href="https://www.linkedin.com/in/jason-hogg911">Find me on LinkedIn</a></p>
+    </div>
+  </div>
+  <footer>
+    <p>General information only, not financial advice. Nothing here is a view on any company or its shares. Each brief is as it stood on its date. AI makes mistakes, so check anything you plan to rely on.</p>
+    <p>This page isn&rsquo;t connected with any of the companies on it. The page was made with Claude too.</p>
+  </footer>
+</div></section>
+
+<!-- The briefs. add_briefs.py rewrites this block from the agent's briefs folder. -->
+<script type="application/json" id="briefs">
+[
+ {
+  "name": "BHP Group",
+  "market": "ASX",
+  "code": "BHP",
+  "date": "2026-12-24",
+  "note": "All eight facts were checked against other sources afterwards.",
+  "facts": [
+   {
+    "topic": "Results",
+    "text": "BHP reported underlying attributable profit of US$13.2 billion for the year to 30 June, up 30%.",
+    "source": 1,
+    "also": [
+     "BHP’s results",
+     "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/260818_bhpresultsfortheyearended30june2026_exchangerelease.pdf"
+    ]
+   },
+   {
+    "topic": "Money raised or returned",
+    "text": "BHP declared a final dividend of 99 US cents a share, taking the full-year payout to US$1.72, the highest in four years.",
+    "source": 1,
+    "also": [
+     "BHP’s results",
+     "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/260818_bhpresultsfortheyearended30june2026_exchangerelease.pdf"
+    ]
+   },
+   {
+    "topic": "Other",
+    "text": "On 3 December 2026 BHP announced a final investment decision and US$4.3 billion for its 50% share of Stage 1 of the Vicuña copper-gold project, with first production targeted for the second half of 2030.",
+    "source": 2,
+    "also": [
+     "BHP’s announcement",
+     "https://www.bhp.com/news/media-centre/releases/2026/12/vicuna"
+    ]
+   },
+   {
+    "topic": "Risk",
+    "text": "The total Vicuña Stage 1 cost estimate rose to US$8.7 billion from a scoping study figure of US$7.1 billion.",
+    "source": 2,
+    "also": [
+     "BHP’s announcement",
+     "https://www.bhp.com/news/media-centre/releases/2026/12/vicuna"
+    ]
+   },
+   {
+    "topic": "Operations",
+    "text": "September quarter copper production fell 19% to 401 kt, while FY27 copper guidance stayed at 1,650–1,800 kt.",
+    "source": 3,
+    "also": [
+     "BHP’s quarterly review",
+     "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/261020_bhpoperationalreviewforthequarterended30september2026-pdf.pdf"
+    ]
+   },
+   {
+    "topic": "Risk",
+    "text": "BHP recorded two fatalities in the September quarter, at Escondida and Peak Downs.",
+    "source": 3,
+    "also": [
+     "BHP’s quarterly review",
+     "https://www.bhp.com/-/media/documents/media/reports-and-presentations/2026/261020_bhpoperationalreviewforthequarterended30september2026-pdf.pdf"
+    ]
+   },
+   {
+    "topic": "Risk",
+    "text": "Around 150 workers at BHP's Port Hedland operations staged a two-day strike on 8–9 August.",
+    "source": 4,
+    "also": [
+     "The Nightly",
+     "https://thenightly.com.au/business/bhp-strikes-workers-at-bulk-iron-ore-export-operation-downing-tools-this-weekend-after-negotiation-gridlock-c-22694983"
+    ]
+   },
+   {
+    "topic": "People",
+    "text": "Brandon Craig became chief executive in July.",
+    "source": 1,
+    "also": [
+     "BHP’s announcement",
+     "https://www.bhp.com/news/media-centre/releases/2026/03/brandon-craig-to-succeed-mike-henry-as-bhp-ceo"
+    ]
+   }
+  ],
+  "open": [
+   "Has the Port Hedland dispute been resolved since the 8 September talks, which one source says ended without agreement?",
+   "Has there been new friction with China Mineral Resources Group since the earlier dispute was reported settled in April?",
+   "Have there been any Samarco court developments in the last six months?",
+   "Were there other material announcements, particularly after 3 December?"
+  ],
+  "sources": [
+   {
+    "title": "BHP profit tops estimates as copper powers growth, to pay highest dividend in 4 years",
+    "url": "https://www.miningweekly.com/article/bhp-profit-tops-estimates-as-copper-powers-growth-to-pay-highest-dividend-in-4-years-2026-08-18"
+   },
+   {
+    "title": "BHP Approves US$4.3 Billion Vicuña Stage 1 Copper Investment",
+    "url": "https://kalkine.com/news/announcements/bhp-approves-us43-billion-vicuna-stage-1-copper-investment"
+   },
+   {
+    "title": "BHP Q1 update: steady guidance, stronger prices, focus on safety",
+    "url": "https://www.fool.com.au/2026/10/20/bhp-q1-update-steady-guidance-stronger-prices-focus-on-safety/"
+   },
+   {
+    "title": "Capesize Market Review",
+    "url": "https://cyprusshippingnews.com/2026/09/17/capesize-market-review-brazils-ore-corridors-the-el-nino-rainfall-divide-and-contracting-against-the-c3/"
+   }
+  ]
+ }
+]
+</script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+  const briefs = JSON.parse($("briefs").textContent).sort((a, b) => a.name.localeCompare(b.name));
+  const key = b => (b.market ? b.market + "-" : "") + b.code;
+  const TOPIC = { "Money raised or returned": "Money in or out", "Other": "Also" };
+  const label = f => /fatalit|\bdied\b|\bdeaths?\b|\bkilled\b/i.test(f.text) ? "Safety" : TOPIC[f.topic] || f.topic;
+  const site = url => new URL(url).hostname.replace(/^www\./, "");
+  const link = (text, url) => /^https?:\/\//.test(url || "") ? el("a", { href: url, textContent: text }) : text;
+  const day = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }); };
+
+  // Underline each number the code checked, and spell out two bits of shorthand.
+  function words(text) {
+    const out = [], spell = t => t.replace(/^ kt\b/, " thousand tonnes");
+    let at = 0;
+    for (const m of text.matchAll(/\bFY(\d{2})\b|\d(?:[\d,.]*\d)?%?/g)) {
+      out.push(spell(text.slice(at, m.index)), m[1] ? `20${m[1]} financial year` : el("u", { textContent: m[0] }));
+      at = m.index + m[0].length;
+    }
+    return [...out, spell(text.slice(at))];
+  }
+
+  function showBrief(b) {
+    const facts = b.facts.map(f => {
+      const s = b.sources[f.source - 1], src = el("p", { className: "src" }, "Source: ", s.url ? link(site(s.url), s.url) : s.title);
+      if (f.also) src.append(el("br"), "Matches ", link(...f.also));
+      return el("div", { className: "fact" }, el("h3", { textContent: label(f) }), el("p", { className: "text" }, ...words(f.text)), src);
+    });
+    const about = el("div", {}, el("p", { textContent: `Researched on ${day(b.date)}, so things may have changed. ${b.note || "I read this one before adding it, but I haven\u2019t checked every fact against a second source."}` }),
+      el("p", { className: "small", textContent: "These are the AI\u2019s own words. The code found each underlined number in the source. General information only, not financial advice." }));
+    $("paper").replaceChildren(
+      el("div", { className: "meta" }, el("h2", {}, el("small", { textContent: [b.market, b.code].filter(Boolean).join(": ") }), b.name), about), ...facts);
+    if (b.open.length) $("paper").append(el("div", { className: "open" }, el("h3", { textContent: "What it couldn\u2019t answer" }), el("ul", {}, ...b.open.map(q => el("li", { textContent: q })))));
+    mark(b);
+  }
+
+  const promptFor = name => `Research this company for me: ${name}\n\nSearch the web, starting with the company's own results and media releases, and find the main things that have happened there in the last six months. Give me five to eight facts. For each one, write one plain sentence, link the source and quote the exact words that prove it. Every number in a fact must be in its quote. Don't work out numbers of your own, and don't guess a currency. List anything you couldn't find out as a question. Don't say or hint that I should buy, sell or hold.`;
+
+  function showMissing(name) {
+    const text = promptFor(name), copy = el("button", { type: "button", textContent: "Copy the instructions" });
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(text); copy.textContent = "Copied"; }
+      catch { box.hidden = false; box.focus(); box.select(); }
+    });
+    const box = el("textarea", { id: "prompt", hidden: true, readOnly: true, rows: 8, value: text });
+    box.setAttribute("aria-label", "Instructions to copy"); box.style.cssText = "width:100%;font:16px/1.5 var(--sans);padding:12px";
+    $("paper").replaceChildren(
+      el("h2", { textContent: `I haven\u2019t run \u201c${name}\u201d yet` }),
+      el("p", { style: "margin-top:16px", textContent: "This page doesn\u2019t search live, because each run uses up my Claude allowance. I run companies ahead of time and add them here." }),
+      el("p", { style: "margin-top:12px", textContent: "If you have a Claude account, you can ask your own Claude to look it up. It gets much the same instructions as my agent, but my code can\u2019t check its answer." }),
+      el("div", { className: "acts" }, el("a", { href: "https://claude.ai/new?q=" + encodeURIComponent(text), target: "_blank", rel: "noopener", textContent: "Open it in Claude" }), copy), box,
+      el("p", { className: "small", textContent: "The link fills in the question, and you press send. General information only, not financial advice." }));
+    mark(null);
+  }
+
+  function showSeveral(found) {
+    const list = el("div", { id: "ideas" }, ...found.map(b => { const x = el("button", { type: "button", textContent: `${b.name} (${key(b).replace("-", ": ")})` }); x.addEventListener("click", () => pick(b)); return x; }));
+    $("paper").replaceChildren(el("h2", { textContent: "Which one do you mean?" }), list);
+    mark(null);
+  }
+
+  const ready = briefs.map(b => { const x = el("button", { type: "button", textContent: b.name }); x.addEventListener("click", () => { $("q").value = ""; pick(b); }); return x; });
+  const mark = b => ready.forEach((x, i) => x.setAttribute("aria-pressed", briefs[i] === b));
+  const pick = b => { showBrief(b); try { history.replaceState(null, "", "#" + key(b)); } catch {} };
+  $("ready").append(...ready);
+  $("names").append(...briefs.map(b => el("option", { value: b.name })));
+
+  const tidy = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  $("find").addEventListener("submit", e => {
+    e.preventDefault();
+    const typed = $("q").value.trim().replace(/\s+/g, " "), t = tidy(typed);
+    if (!t) return $("q").focus();
+    // A code or full name wins. Otherwise, any name with a word that starts with what they typed.
+    let found = briefs.filter(b => [b.code, key(b), b.code + " " + b.market, b.code + ".ax", b.name].some(x => tidy(x) === t));
+    if (!found.length && t.length > 2) found = briefs.filter(b => (" " + tidy(b.name)).includes(" " + t));
+    found.length === 1 ? pick(found[0]) : found.length ? showSeveral(found) : showMissing(typed);
+    $("q").blur();
+    if ($("paper").getBoundingClientRect().top > innerHeight * .6) $("paper").scrollIntoView({ block: "start" });
+  });
+
+  const fromLink = () => briefs.find(b => key(b).toLowerCase() === decodeURIComponent(location.hash.slice(1)).toLowerCase());
+  addEventListener("hashchange", () => { const b = fromLink(); if (b) showBrief(b); });
+  showBrief(fromLink() || briefs.find(b => b.code === "BHP") || briefs[0]);
+}
+</script>
+<script>
+{
+  // The same three checks the agent uses, rewritten for this page: numbers, currency and advice.
+  const $ = id => document.getElementById(id);
+  const plain = s => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2014\u2212]/g, "-").toLowerCase();
+  const value = n => { n = n.replace(/,/g, ""); if (n.includes(".")) n = n.replace(/0+$/, "").replace(/\.$/, ""); return n.replace(/^0+/, "") || "0"; };
+  const NUMBER = /\d[\d,]*(?:\.\d+)?/g;
+  const inSource = new Set($("quote").textContent.match(NUMBER).map(value));
+  const CURRENCY = [
+    ["US dollars", /\bus\s?\$|\busd\b|\bus (?:dollars?|cents?)\b/],
+    ["Australian dollars", /(?<!\w)au?\$|\baud\b|\baustralian (?:dollars?|cents?)\b/],
+    ["New Zealand dollars", /\bnz\s?\$|\bnzd\b|\bnew zealand (?:dollars?|cents?)\b/],
+    ["Canadian dollars", /(?<!\w)ca?\$|\bcad\b|\bcanadian (?:dollars?|cents?)\b/],
+    ["pounds", /\u00a3|\bgbp\b/], ["euros", /\u20ac|\beur\b|\beuros?\b/]];
+  const ADVICE = [
+    /\b(?:you|investors?|shareholders?|holders|readers?)\s+(?:should|could|must|ought to|may want to|might want to)\s+(?:\w+\s+){0,3}?(?:buy|sell|hold|accumulate|avoid|trim|exit|invest|top up)\b/,
+    /\bshould\s+(?:i|you|we|investors?|shareholders?)\s+(?:buy|sell|hold|invest|avoid)\b/,
+    /\b(?:i|we)(?:'d| would)?\s+(?:recommend|suggest|advise)\b/,
+    /\b(?:strong|clear|speculative)\s+(?:buy|sell|hold)\b/,
+    /\b(?:buy|sell|hold)\s+(?:rating|recommendation|call|signal)\b/,
+    /\b(?:good|great|right|perfect|bad)\s+(?:time|moment|opportunity|entry point)\s+to\s+(?:buy|sell|invest|get in|get out)\b/,
+    /\b(?:is|are|looks?|seems?|appears?)\s+(?:\w+\s+){0,2}?(?:undervalued|overvalued|cheap|expensive|a bargain|a buy|a sell|a hold)\b/,
+    /\b(?:worth|consider)\s+(?:buying|selling|holding|investing)\b/,
+    /\b(?:price target|target price|fair value of)\b/];
+
+  function check(text) {
+    const low = plain(text), marks = [], missing = [], guessed = [];
+    for (const m of text.matchAll(NUMBER)) if (!inSource.has(value(m[0]))) {
+      const end = m.index + m[0].length;
+      marks.push([m.index, text[end] === "%" ? end + 1 : end]);
+      if (!missing.includes(m[0])) missing.push(m[0]);
+    }
+    for (const [name, pattern] of CURRENCY) { const m = low.match(pattern); if (m) { guessed.push(name); marks.push([m.index, m.index + m[0].length]); } }
+    let advice = "";
+    for (const pattern of ADVICE) { const m = low.match(pattern); if (m) { advice = m[0]; marks.push([m.index, m.index + m[0].length]); break; } }
+    const list = a => a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a.at(-1) : a[0];
+    const why = [];
+    if (missing.length) why.push(`${list(missing)} ${missing.length > 1 ? "aren\u2019t" : "isn\u2019t"} in the source.`);
+    if (guessed.length) why.push(`The source only says \u201c$\u201d, so ${list(guessed)} is a guess.`);
+    if (advice) why.push(`\u201c${advice}\u201d sounds like advice. Say what happened instead.`);
+    return { marks: marks.sort((a, b) => a[0] - b[0]), why };
+  }
+
+  const PICKS = [
+    ["Net profit fell 18% to $6.1 million.", "18 isn\u2019t in the source. It\u2019s about right, but the AI worked it out itself, and nobody published it."],
+    ["Net profit fell from $7.4 million to $6.1 million.", "Both numbers are in the source, and nothing sounds like advice."],
+    ["Net profit was $6.1 million, so the shares look cheap.", ""],
+    ["Net profit rose from $6.1 million to $7.4 million.", "You got one past it. The numbers match, but profit fell. This is a real gap, and it\u2019s next on my list to fix."]];
+  const buttons = [...$("picks").children];
+
+  function show(text, note, picked = -1) {
+    const { marks, why } = check(text), line = $("line");
+    line.replaceChildren();
+    let at = 0;
+    for (const [from, to] of marks) {
+      if (from < at) continue;
+      const s = document.createElement("s");
+      s.textContent = text.slice(from, to);
+      line.append(text.slice(at, from), s);
+      at = to;
+    }
+    line.append(text.slice(at));
+    $("sheet").classList.toggle("ok", !why.length);
+    $("stamp").textContent = why.length ? "Sent back" : "Passed";
+    $("why").textContent = note || why.join(" ") || "It has no number that\u2019s missing from the source, and nothing sounds like advice. It can\u2019t tell if the meaning is right.";
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === picked));
+  }
+
+  buttons.forEach((b, i) => b.addEventListener("click", () => { $("own").value = ""; show(PICKS[i][0], PICKS[i][1], i); }));
+  $("own").addEventListener("input", e => { const t = e.target.value.trim(); t ? show(t) : show(...PICKS[0], 0); });
+}
+</script>
+</body>
+</html>
