@@ -7,7 +7,7 @@
 <meta name="description" content="Look up a company and see what's happened there lately, with a source for every fact.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Company research with a source for every fact">
-<meta property="og:description" content="Look up a company and see what's happened there lately. I made it with Claude to learn how AI agents work, and wrote up what it got wrong.">
+<meta property="og:description" content="Look up a company and see what's happened there lately. I made it with Claude to learn how AI can be used in business, and wrote up what it got wrong.">
 <meta property="og:url" content="https://hoggjason911.github.io/research/">
 <meta property="og:image" content="https://hoggjason911.github.io/research/share.png">
 <meta property="og:image:width" content="1200">
@@ -170,7 +170,7 @@ footer p{max-width:none}
   <h2>How a brief gets made</h2>
   <ol>
     <li><h3>I pick a company</h3><p>I run each one on my laptop ahead of time, so the page doesn&rsquo;t search live.</p></li>
-    <li><h3>The agent reads up</h3><p>It searches the web, opens pages and reports, and decides what to read next.</p></li>
+    <li><h3>It reads up</h3><p>It searches the web, opens pages and reports, and decides what to read next.</p></li>
     <li><h3>It writes a draft</h3><p>Each fact comes with the exact words from the source that back it up.</p></li>
     <li><h3>The facts get checked</h3><p>Ordinary code compares each one with its source. If one fails, the draft goes back to be fixed.</p></li>
   </ol>
@@ -191,7 +191,7 @@ footer p{max-width:none}
   <div class="grid">
     <h2>About this</h2>
     <div>
-      <p>I&rsquo;m Jason Hogg, an accountant in Melbourne, and I&rsquo;m new to coding. This is a personal project, to learn how AI agents work.</p>
+      <p>I&rsquo;m Jason Hogg, an accountant in Melbourne, and I&rsquo;m new to coding. This is a personal project, to learn how AI can be used in business.</p>
       <p>Claude wrote the code for this first version, and this page. I chose the project and ran it, and I&rsquo;m learning to build the next parts myself. The code isn&rsquo;t public yet.</p>
       <p><a href="https://www.linkedin.com/in/jason-hogg911">Find me on LinkedIn</a></p>
     </div>
@@ -201,7 +201,7 @@ footer p{max-width:none}
   </footer>
 </div></section>
 
-<!-- The briefs. add_briefs.py rewrites this block from the agent's briefs folder. -->
+<!-- The briefs. add_briefs.py rewrites this block from the saved briefs. -->
 <script type="application/json" id="briefs">
 [
  {
@@ -333,7 +333,7 @@ footer p{max-width:none}
       return el("div", { className: "fact" }, el("h3", { textContent: label(f) }), el("p", { className: "text", textContent: words(f.text) }), src);
     });
     const about = el("div", {}, el("p", { textContent: `As at ${day(b.date)}, so things may have changed. ${b.note || "I read this one before adding it, but I haven\u2019t checked every fact against a second source."}` }),
-      el("p", { className: "small", textContent: "Written by an AI agent I made with Claude. General information only, not financial advice." }));
+      el("p", { className: "small", textContent: "Written by AI, using a tool I made with Claude. General information only, not financial advice." }));
     $("paper").replaceChildren(
       el("div", { className: "meta" }, el("h2", {}, el("small", { textContent: [b.market, b.code].filter(Boolean).join(": ") }), b.name), about), ...facts);
     if (b.open.length) $("paper").append(el("div", { className: "open" }, el("h3", { textContent: "Still not known" }), el("ul", {}, ...b.open.map(q => el("li", { textContent: q })))));
@@ -391,7 +391,7 @@ footer p{max-width:none}
 </script>
 <script>
 {
-  // The same number, currency and advice checks the agent uses, rewritten for this page.
+  // The same number, currency and advice checks the tool uses, rewritten for this page.
   const $ = id => document.getElementById(id);
   const plain = s => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u2010-\u2014\u2212]/g, "-").toLowerCase();
   const value = n => { n = n.replace(/,/g, ""); if (n.includes(".")) n = n.replace(/0+$/, "").replace(/\.$/, ""); return n.replace(/^0+/, "") || "0"; };
