@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is my rent too high?</title>
+<meta name="description" content="Pick a question about a small business's costs, and see how Claude answers it from the tax office's figures.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Is my rent too high?">
+<meta property="og:description" content="Pick a question about a small business's costs, and see how Claude answers it from the tax office's figures.">
+<meta property="og:url" content="https://hoggjason911.github.io/is-my-rent-too-high/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2317191c' d='M0 0h32v32H0z'/%3E%3Cpath d='M6 20h20M12 15v10M22 11v14' stroke='%23fff' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--dark:#17191c;--ink:#212429;--soft:#5c626b;--line:#d9dbdf;--pale:#f3f4f5;--range:#c9ccd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16.5px/1.6 Manrope,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:clamp(20px,5vw,48px)}
+h1,h2,h3,p,ol,dl,dd{margin:0}
+h1,h2,h3{font-weight:600;color:var(--dark);text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,56px);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(26px,2.5vw,35px);line-height:1.16;letter-spacing:-.016em}
+h3{font-size:18px;line-height:1.4}
+a{color:var(--dark);text-underline-offset:.22em}
+button{font:500 16px/1.35 inherit;font-family:inherit;color:var(--dark);background:#fff;border:0;border-radius:0;cursor:pointer;text-align:left;white-space:normal}
+:focus-visible{outline:3px solid #8d939c;outline-offset:2px}
+header{padding-top:clamp(36px,5vw,68px);padding-bottom:clamp(24px,3vw,40px)}
+header p{max-width:56ch;margin-top:16px;font-size:18px;color:var(--soft)}
+
+.demo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:28px clamp(30px,5vw,72px);align-items:start;padding-bottom:clamp(44px,6vw,84px)}
+#pick{border-top:1.5px solid var(--dark)}
+#pick button{display:block;width:100%;min-height:52px;padding:13px 14px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+#pick button:hover{background:var(--pale)}
+#pick button[aria-pressed=true]{background:var(--dark);color:#fff}
+#chat{display:grid;gap:20px;min-height:560px;align-content:start}
+#chat>*{animation:in .35s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.ask{justify-self:end;max-width:min(100%,34em);background:var(--dark);color:#fff;padding:14px 18px;font-size:17.5px;line-height:1.5}
+.say{max-width:38em;font-size:18px;line-height:1.6;color:var(--dark)}
+.say b{display:block;font-size:14.5px;font-weight:600;color:var(--soft)}
+.look{border:1px solid var(--line);padding:18px 20px 16px}
+.look h3{font-size:16px}
+.look p{margin-top:4px;color:var(--soft);font-size:15.5px}.look .scale{font-size:14px}
+.cost{margin-top:18px}
+.cost .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600;color:var(--dark);font-size:15.5px}
+.cost .t span+span{font-weight:500}
+.bar{position:relative;height:34px;margin-top:8px;background:var(--pale)}
+.bar i{position:absolute;top:0;bottom:0;background:var(--range)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--dark)}
+.key{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:14px;font-size:14px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:18px;height:11px;margin-right:7px;background:var(--range)}
+.key span+span::before{width:4px;height:15px;background:var(--dark);vertical-align:-2px}
+details{margin-top:14px;border-top:1px solid var(--line);font-size:14.5px}
+summary{cursor:pointer;padding:12px 0 4px;min-height:44px;font-weight:500;color:var(--dark)}
+pre{margin:6px 0 10px;font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pale);padding:12px 14px}
+
+.how{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,72px)}
+.three{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(26px,4vw,56px);margin-top:28px}
+.three li{border-top:1.5px solid var(--dark);padding-top:16px}
+.three p{margin-top:6px}
+.dark{background:var(--dark);color:#fff}
+.dark .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 60px;align-items:center;padding-block:clamp(38px,4.6vw,64px)}
+.dark h2{color:#fff}.dark p{margin-top:10px;max-width:56ch}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;background:#fff;color:var(--dark);font-weight:600;text-decoration:none;text-align:center}
+.go:hover{background:var(--line)}
+footer{padding-block:28px 40px;font-size:14.5px;color:var(--soft)}
+footer p{max-width:82ch}footer p+p{margin-top:8px}
+@media(max-width:820px){
+.demo,.three,.dark .wrap{grid-template-columns:minmax(0,1fr)}
+#pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0}
+#pick button{border:1px solid var(--line);padding:10px 12px;font-size:15.5px;min-height:64px}
+#chat{min-height:0}.ask{font-size:17px}.say{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){#chat>*{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Is my rent too high?</h1>
+<p>This connector lets Claude answer questions like that from the tax office&rsquo;s own figures for Australian small businesses. Pick a question to see what it looks up and what it says.</p>
+</header>
+<main>
+<div class="wrap demo">
+<div id="pick" role="group" aria-label="Questions"></div>
+<div id="chat" aria-live="polite"></div>
+</div>
+<section class="how"><div class="wrap">
+<h2>Real figures, not a guess</h2>
+<ol class="three">
+<li><h3>Claude finds the right figures</h3><p>It works out what kind of business it is, from 100 that the tax office covers. If two could fit, it asks.</p></li>
+<li><h3>The connector does the sums</h3><p>The percentages and dollar gaps are worked out in code, so the same costs always give the same figures.</p></li>
+<li><h3>Claude explains them</h3><p>It answers in plain words. Where the tax office has no figure, the connector tells Claude to say so instead of making one up.</p></li>
+</ol>
+</div></section>
+<section class="dark"><div class="wrap">
+<div><h2>Try it with your own costs</h2><p>The business costs page uses the same figures. Put in a year of sales and costs, and see how each one compares.</p></div>
+<a class="go" href="https://hoggjason911.github.io/business-costs/">Check your costs</a>
+</div></section>
+</main>
+<footer class="wrap">
+<p>These are saved examples, not a live chat. The businesses are made up. Claude used the connector to answer each question on 25 December 2026, and its answers are shown word for word.</p>
+<p>Figures: small business benchmarks 2023&ndash;24, &copy; Australian Taxation Office for the Commonwealth of Australia, CC BY 2.5 AU. Not endorsed by the ATO. The usual range covers the 3 in 10 businesses closest to the average. General information only, not tax or financial advice.</p>
+</footer>
+<script>
+{
+const Q=[
+ {
+  "label": "Café rent",
+  "turns": [
+   {
+    "ask": "I run a cafe with $420,000 in sales. Rent is $6,500 a month. Is that too high?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "cafe"
+      },
+      "reply": {
+       "matches": [
+        {
+         "id": "cafe",
+         "name": "Café or coffee shop",
+         "note": "Not coffee carts or vans."
+        }
+       ],
+       "message": "One match."
+      }
+     },
+     {
+      "tool": "check_costs",
+      "input": {
+       "business_type": "cafe",
+       "yearly_sales": 420000,
+       "rent": 78000
+      },
+      "reply": {
+       "business": "Café or coffee shop",
+       "compared_with": "businesses with sales of $250,001 to $600,000 a year",
+       "costs": {
+        "rent": {
+         "percent_of_sales": 19,
+         "usual_low": 8,
+         "usual_high": 14,
+         "result": "above the range",
+         "dollars_outside": 19200
+        }
+       },
+       "assumes": "Amounts are without GST.",
+       "being_outside": "The usual range covers the 3 in 10 businesses closest to the average, so being outside it is common and isn't proof of a mistake.",
+       "source": "Australian Taxation Office small business benchmarks, 2023-24. For all of Australia, not one city or state.",
+       "link": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/coffee-shops"
+      }
+     }
+    ],
+    "answer": "Yes, it's on the high side. Your rent is $78,000 a year, about 19% of sales, while tax office figures show cafes your size usually pay 8% to 14%. That puts you about $19,200 over the top of the range. Being outside it is common, so it isn't proof something is wrong."
+   }
+  ]
+ },
+ {
+  "label": "Pub costs",
+  "turns": [
+   {
+    "ask": "My pub turns over $1.8 million. Stock is $700k, wages $480k and rent $150k. Is anything out of line?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "pub"
+      },
+      "reply": {
+       "matches": [
+        {
+         "id": "pubs-taverns-and-bars",
+         "name": "Pub, tavern or bar",
+         "note": ""
+        }
+       ],
+       "message": "One match."
+      }
+     },
+     {
+      "tool": "check_costs",
+      "input": {
+       "business_type": "pubs-taverns-and-bars",
+       "yearly_sales": 1800000,
+       "stock": 700000,
+       "wages": 480000,
+       "rent": 150000
+      },
+      "reply": {
+       "business": "Pub, tavern or bar",
+       "compared_with": "businesses with sales of $750,001 to $2,500,000 a year",
+       "costs": {
+        "stock": {
+         "percent_of_sales": 39,
+         "usual_low": 33,
+         "usual_high": 41,
+         "result": "inside the range",
+         "dollars_outside": 0
+        },
+        "wages": {
+         "percent_of_sales": 27,
+         "usual_low": 23,
+         "usual_high": 32,
+         "result": "inside the range",
+         "dollars_outside": 0
+        },
+        "rent": {
+         "percent_of_sales": 8,
+         "usual_low": 6,
+         "usual_high": 10,
+         "result": "inside the range",
+         "dollars_outside": 0
+        }
+       },
+       "assumes": "Amounts are without GST. Wages leave out super and pay to the owner or their family.",
+       "source": "Australian Taxation Office small business benchmarks, 2023-24. For all of Australia, not one city or state.",
+       "link": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/pubs-taverns-and-bars"
+      }
+     }
+    ],
+    "answer": "No, all three look normal for a pub your size. Stock is about 39% of sales against a usual 33% to 41%, wages are 27% against 23% to 32%, and rent is 8% against 6% to 10%. That assumes your figures leave out GST, and that wages leave out super and any pay to you or family."
+   }
+  ]
+ },
+ {
+  "label": "Salon wages",
+  "turns": [
+   {
+    "ask": "My salon makes $180k a year and wages are $1,500 a week. How does that compare?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "salon"
+      },
+      "reply": {
+       "matches": [
+        {
+         "id": "hairdresser",
+         "name": "Hairdresser",
+         "note": "Barbers have their own entry."
+        },
+        {
+         "id": "beauty",
+         "name": "Beauty, nails or massage",
+         "note": "Not tanning studios."
+        }
+       ],
+       "message": "More than one could fit. If it isn't clear which the person means, ask them."
+      }
+     }
+    ],
+    "answer": "Is it a hair salon, or does it do beauty, nails or massage? And does the $1,500 a week leave out super and anything paid to you or your family? Once I know, I can compare your wages with similar salons, taking $180k as your total sales for the year."
+   },
+   {
+    "ask": "It's a hair salon, and that's just my staff, no super.",
+    "calls": [
+     {
+      "tool": "check_costs",
+      "input": {
+       "business_type": "hairdresser",
+       "yearly_sales": 180000,
+       "wages": 78000
+      },
+      "reply": {
+       "business": "Hairdresser",
+       "compared_with": "businesses with sales of $150,001 to $300,000 a year",
+       "costs": {
+        "wages": {
+         "percent_of_sales": 43,
+         "usual_low": 25,
+         "usual_high": 37,
+         "result": "above the range",
+         "dollars_outside": 11400
+        }
+       },
+       "assumes": "Amounts are without GST. Wages leave out super and pay to the owner or their family.",
+       "being_outside": "The usual range covers the 3 in 10 businesses closest to the average, so being outside it is common and isn't proof of a mistake.",
+       "source": "Australian Taxation Office small business benchmarks, 2023-24. For all of Australia, not one city or state.",
+       "link": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/hairdressers"
+      }
+     }
+    ],
+    "answer": "Your wages are above the usual range. $1,500 a week is $78,000 a year, about 43% of sales, while hairdressers your size usually spend 25% to 37%. That's about $11,400 over the top of the range. Being outside it is common, so it isn't proof of a problem."
+   }
+  ]
+ },
+ {
+  "label": "Melbourne hairdresser",
+  "turns": [
+   {
+    "ask": "I'm a hairdresser in Melbourne with $250k in sales. Is $40k rent a lot compared with others here?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "hairdresser"
+      },
+      "reply": {
+       "matches": [
+        {
+         "id": "hairdresser",
+         "name": "Hairdresser",
+         "note": "Barbers have their own entry."
+        }
+       ],
+       "message": "One match."
+      }
+     },
+     {
+      "tool": "check_costs",
+      "input": {
+       "business_type": "hairdresser",
+       "yearly_sales": 250000,
+       "rent": 40000
+      },
+      "reply": {
+       "business": "Hairdresser",
+       "compared_with": "businesses with sales of $150,001 to $300,000 a year",
+       "costs": {
+        "rent": {
+         "percent_of_sales": 16,
+         "usual_low": 11,
+         "usual_high": 17,
+         "result": "inside the range",
+         "dollars_outside": 0
+        }
+       },
+       "assumes": "Amounts are without GST.",
+       "source": "Australian Taxation Office small business benchmarks, 2023-24. For all of Australia, not one city or state.",
+       "link": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/hairdressers"
+      }
+     }
+    ],
+    "answer": "No, $40,000 is 16% of your sales, which is inside the usual 11% to 17% for hairdressers your size. It is towards the top of that range. The tax office figures cover all of Australia, so I can't compare you with Melbourne salons specifically."
+   }
+  ]
+ },
+ {
+  "label": "Electrician's workshop",
+  "turns": [
+   {
+    "ask": "I'm an electrician with $300,000 in sales and I pay $30,000 rent for a workshop. Is that too much?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "electrician"
+      },
+      "reply": {
+       "matches": [
+        {
+         "id": "electrician",
+         "name": "Electrician",
+         "note": "Not auto electricians or air conditioning."
+        }
+       ],
+       "message": "One match."
+      }
+     },
+     {
+      "tool": "check_costs",
+      "input": {
+       "business_type": "electrician",
+       "yearly_sales": 300000,
+       "rent": 30000
+      },
+      "reply": {
+       "business": "Electrician",
+       "compared_with": "businesses with sales of $200,001 to $500,000 a year",
+       "costs": {
+        "rent": {
+         "percent_of_sales": 10,
+         "result": "The tax office gives no usual rent range for this kind of business. Say that, and don't estimate one."
+        }
+       },
+       "assumes": "Amounts are without GST.",
+       "source": "Australian Taxation Office small business benchmarks, 2023-24. For all of Australia, not one city or state.",
+       "link": "https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/small-business-benchmarks/in-detail/electrical-services"
+      }
+     }
+    ],
+    "answer": "I can't tell you whether it's too much, because the tax office gives no usual rent range for electricians. Your $30,000 works out to 10% of sales. If you send me your yearly materials, wages or vehicle costs, I can compare those."
+   }
+  ]
+ },
+ {
+  "label": "Mobile mechanic",
+  "turns": [
+   {
+    "ask": "My brother is a mobile car mechanic. Sales are $250k and rent is $30k. Is that normal?",
+    "calls": [
+     {
+      "tool": "find_business_type",
+      "input": {
+       "description": "mobile car mechanic"
+      },
+      "reply": {
+       "matches": [],
+       "message": "The tax office publishes no figures for car mechanics. Say so, and don't use another type's figures instead."
+      }
+     }
+    ],
+    "answer": "I can't say, because the tax office publishes no figures for car mechanics. His rent works out to 12% of sales, but I have nothing reliable to compare that with."
+   }
+  ]
+ }
+];
+const NAMES={stock:'Stock and materials',wages:'Wages',rent:'Rent',vehicle:'Vehicle',all_costs:'All costs'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const money=n=>'$'+Number(n).toLocaleString('en-AU');
+const pick=document.getElementById('pick'),chat=document.getElementById('chat');
+function cost(name,c){
+  const d=el('div','cost'),t=el('div','t');
+  t.append(el('span','',`${NAMES[name]}: ${c.percent_of_sales}% of sales`));d.append(t);
+  if(c.usual_high==null){t.append(el('span','','No usual range published'));return d}
+  t.append(el('span','',`Usually ${c.usual_low}% to ${c.usual_high}%`));
+  const b=el('div','bar'),r=el('i'),m=el('u');b.setAttribute('aria-hidden','true');
+  r.style.left=c.usual_low*2+'%';r.style.width=(c.usual_high-c.usual_low)*2+'%';m.style.left=c.percent_of_sales*2+'%';
+  b.append(r,m);d.append(b);
+  if(c.dollars_outside)d.append(el('p','',`${money(c.dollars_outside)} a year ${c.result.replace('the range','the usual range')}`));
+  return d;
+}
+function look(call){
+  const box=el('div','look'),r=call.reply;
+  if(call.tool==='find_business_type'){
+    box.append(el('h3','','Claude looks up the kind of business'));
+    box.append(el('p','',r.matches.length?(r.matches.length>1?'Two could fit: ':'Found: ')+r.matches.map(m=>m.name).join(', or '):'The tax office publishes no figures for this one'));
+  }else{
+    box.append(el('h3','','Claude checks the costs'),el('p','',`Compared with ${r.compared_with}`));
+    const all=Object.entries(r.costs);
+    all.forEach(([n,c])=>box.append(cost(n,c)));
+    if(all.some(([,c])=>c.usual_high!=null)){const k=el('div','key');k.append(el('span','','Usual range'),el('span','','This business'));box.append(k,el('p','scale','Each bar runs from 0% to 50% of sales.'))}
+  }
+  const d=el('details');d.append(el('summary','','See what was sent and what came back'),el('pre','',call.tool+'\n'+JSON.stringify(call.input,null,2)),el('pre','',JSON.stringify(r,null,2)));
+  box.append(d);return box;
+}
+function say(text){const p=el('p','say');p.append(el('b','','Claude'),text);return p}
+function show(i,play){
+  [...pick.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+  const parts=Q[i].turns.flatMap(t=>[el('p','ask',t.ask),...t.calls.map(look),say(t.answer)]);
+  parts.forEach((p,n)=>p.style.animationDelay=play?n*.55+'s':'0s');
+  chat.replaceChildren(...parts);
+  if(play&&innerWidth<=820)chat.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+Q.forEach((q,i)=>{const b=el('button','',q.label);b.type='button';b.onclick=()=>show(i,true);pick.append(b)});
+show(0,false);
+}
+</script>
+</body>
+</html>
