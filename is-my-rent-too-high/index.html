@@ -59,6 +59,13 @@ pre{margin:6px 0 10px;font:400 13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consol
 .three{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(26px,4vw,56px);margin-top:28px}
 .three li{border-top:1.5px solid var(--dark);padding-top:16px}
 .three p{margin-top:6px}
+.use{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,72px)}
+.use h2+p{margin-top:12px;max-width:60ch;color:var(--soft)}
+.addr{display:grid;grid-template-columns:minmax(0,1fr) 100px;margin-top:26px;border:1.5px solid var(--dark);max-width:720px}
+.addr code{align-self:center;padding:14px 16px;font:400 15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:var(--dark)}
+.addr button{min-height:52px;padding:10px;background:var(--dark);color:#fff;text-align:center}
+.addr button:hover{background:#3a3e45}
+.fine{margin-top:24px;max-width:70ch;font-size:15px;color:var(--soft)}
 .dark{background:var(--dark);color:#fff}
 .dark .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 60px;align-items:center;padding-block:clamp(38px,4.6vw,64px)}
 .dark h2{color:#fff}.dark p{margin-top:10px;max-width:56ch}
@@ -93,13 +100,24 @@ footer p{max-width:82ch}footer p+p{margin-top:8px}
 <li><h3>Claude explains them</h3><p>It answers in plain words. Where the tax office has no figure, the connector tells Claude to say so instead of making one up.</p></li>
 </ol>
 </div></section>
+<section class="use"><div class="wrap">
+<h2>Ask about your own business in Claude</h2>
+<p>The connector is live, so you can add it to your own Claude account. It takes three steps and needs no sign-in of its own.</p>
+<div class="addr"><code id="addr">https://business-costs-online.vercel.app/mcp</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
+<ol class="three">
+<li><h3>Open your connectors</h3><p>In Claude on a computer, go to Customize, then Connectors. Choose Add custom connector.</p></li>
+<li><h3>Paste the address</h3><p>Use the address above. If Claude asks about signing in, choose No sign-in. Then add it.</p></li>
+<li><h3>Ask in a new chat</h3><p>Say what the business does, its yearly sales and a cost, such as rent. Claude looks up the rest.</p></li>
+</ol>
+<p class="fine">It only reads the tax office&rsquo;s published figures. The amounts you ask about are sent to it for the sums, and it doesn&rsquo;t save them. On a work account, an owner may have to add it for you.</p>
+</div></section>
 <section class="dark"><div class="wrap">
 <div><h2>Try it with your own costs</h2><p>The business costs page uses the same figures. Put in a year of sales and costs, and see how each one compares.</p></div>
 <a class="go" href="https://hoggjason911.github.io/business-costs/">Check your costs</a>
 </div></section>
 </main>
 <footer class="wrap">
-<p>These are saved examples, not a live chat. The businesses are made up. Claude used the connector to answer each question on 25 December 2026, and its answers are shown word for word.</p>
+<p>The questions at the top are saved examples, not a live chat. The businesses are made up. Claude used the connector to answer each question on 25 December 2026, and its answers are shown word for word.</p>
 <p>Figures: small business benchmarks 2023&ndash;24, &copy; Australian Taxation Office for the Commonwealth of Australia, CC BY 2.5 AU. Not endorsed by the ATO. The usual range covers the 3 in 10 businesses closest to the average. General information only, not tax or financial advice.</p>
 </footer>
 <script>
@@ -447,6 +465,12 @@ function show(i,play){
 }
 Q.forEach((q,i)=>{const b=el('button','',q.label);b.type='button';b.onclick=()=>show(i,true);pick.append(b)});
 show(0,false);
+const copy=document.getElementById('copy'),addr=document.getElementById('addr');
+copy.onclick=()=>{
+  const pickText=()=>{const r=document.createRange();r.selectNodeContents(addr);const s=getSelection();s.removeAllRanges();s.addRange(r)};
+  const done=t=>{copy.textContent=t;setTimeout(()=>copy.textContent='Copy',2500)};
+  try{navigator.clipboard.writeText(addr.textContent).then(()=>done('Copied'),()=>{pickText();done('Selected')})}catch{pickText();done('Selected')}
+};
 }
 </script>
 </body>
